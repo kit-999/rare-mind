@@ -32,7 +32,7 @@ svg{display:block}
 .front h1{font-size:clamp(40px,13vw,132px)}
 .front p{max-width:34em;margin:.7em 0 1.1em}
 .go{display:block;width:100%;max-width:430px;background:var(--gold);color:var(--ink);font-weight:900;font-size:22px;padding:17px 22px;border-radius:4px}
-.go:hover{background:#fff}.go.last{margin-top:9px;background:none;color:inherit;border:3px solid currentColor;padding:13px 22px;font-size:20px}.go.last:hover{background:var(--gold);color:var(--ink)}
+.go:hover{background:#fff}.last{display:block;margin-top:6px;padding:10px 0;background:none;color:inherit;font-size:16px;font-weight:500;opacity:.78;text-decoration:underline;text-underline-offset:4px}.last:hover{opacity:1}
 /* questions */
 .q{flex:1;display:grid;grid-template-rows:auto minmax(150px,1fr) auto;min-height:100dvh;overflow:hidden}
 .bar{display:flex;align-items:center;gap:14px;padding:12px 16px;height:56px}
@@ -499,7 +499,7 @@ function bg(c){document.body.style.background=C[c]}
 // what this device remembers from the last time; Start again forgets it
 const saved=()=>{try{const v=localStorage.getItem('mine')||'';return/^[a-z]?[\d_-]{60,}/.test(v)?v:''}catch{return''}};
 function front(){at=-1;fix=false;bg('gold');const N=[],V=mixed(81,9,'front');for(let r=0;r<9;r++)for(let c=0;c<9;c++)N.push([c*92+(r%2)*46-60,r*96-40]);
- app.innerHTML=`<main class="front"><div class="crowd"><svg viewBox="0 0 740 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${N.map(([x,y],i)=>i==40?'':`<path d="${HEADS[V[i]][1]}" transform="translate(${x} ${y}) scale(.2)" fill="${C.ink}"/>`).join('')}<g transform="translate(${N[40][0]} ${N[40][1]}) scale(.2)"><path d="${HEADS[1][1]}" fill="${C.red}" transform="translate(410 0) scale(-1 1)"/></g></svg></div><div class="say"><h1>How is your mind rare?</h1><p>A quiz about unusual traits of the mind, like having no inner voice or not seeing pictures in your head. ${Q.length} quick questions.</p><button class="go">Start the quiz</button>${saved()?'<button class="go last">See my last results</button>':''}</div></main>`;
+ app.innerHTML=`<main class="front"><div class="crowd"><svg viewBox="0 0 740 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${N.map(([x,y],i)=>i==40?'':`<path d="${HEADS[V[i]][1]}" transform="translate(${x} ${y}) scale(.2)" fill="${C.ink}"/>`).join('')}<g transform="translate(${N[40][0]} ${N[40][1]}) scale(.2)"><path d="${HEADS[1][1]}" fill="${C.red}" transform="translate(410 0) scale(-1 1)"/></g></svg></div><div class="say"><h1>How is your mind rare?</h1><p>A quiz about unusual traits of the mind, like having no inner voice or not seeing pictures in your head. ${Q.length} quick questions.</p><button class="go">Start the quiz</button>${saved()?'<button class="last">See my last results</button>':''}</div></main>`;
  const la=app.querySelector('.last');if(la)la.onclick=()=>{try{sessionStorage.setItem('open',saved());location.reload()}catch{location.hash=saved()}};
  app.querySelector('.go').onclick=()=>{ans=[];left={};hid=true;ask(0)}}
 function ask(i){at=i;const q=Q[i];bg(q.bg);const st=pickOf(q,ans[i])??q.start;
