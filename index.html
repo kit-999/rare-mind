@@ -640,6 +640,8 @@ function card(cv,r,of){const g=cv.getContext('2d'),D='"Dela Gothic One","Arial B
 addEventListener('keydown',e=>{if(busy||at<0||at>=Q.length)return;const k=+e.key-1;if(Q[at].many){if(k>=0&&k<9)app.querySelectorAll('.many button')[k]?.click()}else if(k>=0&&k<Q[at].a.length)pick(at,Q[at].o[k]);if(e.key=='Backspace'||e.key=='ArrowLeft'){e.preventDefault();back()}});
 // the address stays the plain quiz one, so pasting it never gives anybody's answers away; a reload in the same tab still finds them
 let kept='';try{kept=sessionStorage.getItem('open')||''}catch{}
+// another tab may have changed or cleared the saved answers since this one opened them, and what was saved last is what counts (Tern found it)
+if(kept)try{kept=localStorage.getItem('mine')||'';if(!kept)sessionStorage.removeItem('open')}catch{}
 const raw=location.hash.slice(1)||kept;let[h,...ticks]=raw.split('.');const set=/[a-z]/.test(h[0])?h[0]:'',now=set>'';if(now)h=h.slice(1);
 let was='apple voice practice myface song subs cam holiday past date world friend hours lucid dreamcol ever again obe tune year places letter trumpet seven wordtaste color snow flat tiny aura fabric touch chills chew music crowd offkey pitch soap taste goose eyes full hands mirror tickle sleep night hunger holes phobia frozen bang walk fridge nowhere buzz lost lr who super call feel body never oneat snap joy miss spark bored heart cry clock north stairs typing teeth elbow'.split(' ');
 // links made earlier the same evening: with 81 questions the 18th is gone and the one about emotions in the body has other answers; the last question is gone for all. 
